@@ -1,0 +1,11 @@
+---
+layout: base.njk
+title: Áreas
+permalink: /areas/
+---
+<h1>Áreas</h1>
+<ul class="lista">
+{% for chave, nome in areas %}
+  <li><a href="/areas/{{ chave }}/">{{ nome }}</a> <span class="meta">{{ (collections.posts | daArea(chave)).length }} post(s)</span></li>
+{% endfor %}
+</ul>

@@ -1,0 +1,12 @@
+---
+layout: base.njk
+pagination:
+  data: areas
+  size: 1
+  alias: area
+permalink: "/areas/{{ area }}/"
+eleventyComputed:
+  title: "{{ areas[area] }}"
+---
+<h1>{{ areas[area] }}</h1>
+{% set lista = collections.posts | daArea(area) %}{% include "lista.njk" %}

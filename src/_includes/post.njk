@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <h1>{{ title }}</h1>
+  <p class="meta">
+    <time datetime="{{ page.date | dataISO }}">{{ page.date | dataBR }}</time>
+    {% for t in tags | soAreas %} · <a href="/areas/{{ t }}/">{{ t | areaNome }}</a>{% endfor %}
+    {% if lang == "en" %} · English{% endif %}
+  </p>
+  <p class="aviso-afiliado">
+    {% if lang == "en" %}Some links here are affiliate links. If you buy through them I may earn a commission at no extra cost to you.{% else %}Este post pode ter links de afiliado. Se você comprar por eles, eu ganho uma comissão e você não paga nada a mais. Como Associado da Amazon, ganhamos com compras qualificadas.{% endif %}
+  </p>
+  {{ content | safe }}
+</article>

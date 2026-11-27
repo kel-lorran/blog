@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ lang or 'pt-BR' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.titulo }}</title>
+  <meta name="description" content="{{ resumo or site.descricao }}">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/">{{ site.titulo }}</a>
+    <nav>
+      <a href="/">Posts</a>
+      <a href="/areas/">Áreas</a>
+      <a href="/sobre/">Sobre</a>
+    </nav>
+  </header>
+  <main>
+    {{ content | safe }}
+  </main>
+  <footer class="rodape">
+    <p>Alguns links são de afiliado: se você comprar por eles, eu ganho uma comissão e você não paga a mais. <a href="/sobre/#afiliados">Saiba mais</a>.</p>
+  </footer>
+  {% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
+</body>
+</html>

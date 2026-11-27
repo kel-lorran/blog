@@ -1,0 +1,6 @@
+---
+layout: base.njk
+---
+<p class="intro">{{ site.descricao }}</p>
+<h1>Posts</h1>
+{% set lista = collections.posts %}{% include "lista.njk" %}

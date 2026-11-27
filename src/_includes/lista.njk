@@ -1,0 +1,10 @@
+<ul class="lista">
+{% for p in lista %}
+  <li>
+    <a href="{{ p.url }}">{{ p.data.title }}</a>
+    <span class="meta">{{ p.date | dataBR }}{% for t in p.data.tags | soAreas %} · {{ t | areaNome }}{% endfor %}{% if p.data.lang == "en" %} · English{% endif %}</span>
+  </li>
+{% else %}
+  <li>Nenhum post ainda.</li>
+{% endfor %}
+</ul>
