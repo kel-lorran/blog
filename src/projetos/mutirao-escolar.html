@@ -1,0 +1,120 @@
+<title>Mutirão Escolar de Recicláveis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: uma coluna estreita, como um cartaz de corredor de escola; números grandes, fluxo em etapas, calendário em grade */
+:root{
+  --bg:#f3f6f1; --card:#ffffff; --fg:#17251d; --muted:#55665b;
+  --verde:#2f7d4f; --rio:#1f6f8b; --sol:#e0a526; --linha:#d5ded6;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101814; --card:#17221c; --fg:#e6efe8; --muted:#9fb3a6;
+  --verde:#5fbf86; --rio:#5ab3d1; --sol:#f0bf4c; --linha:#2a3a31; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101814; --card:#17221c; --fg:#e6efe8; --muted:#9fb3a6;
+  --verde:#5fbf86; --rio:#5ab3d1; --sol:#f0bf4c; --linha:#2a3a31; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+main{max-width:760px;margin:0 auto;display:grid;gap:40px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--verde)}
+h2{font-size:1.5rem;font-weight:800}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{font-size:1.2rem;color:var(--muted);max-width:60ch;margin:12px 0 0}
+section{display:grid;gap:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.num{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:18px;display:grid;gap:4px}
+.num b{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.num:nth-child(1) b{color:var(--rio)} .num:nth-child(2) b{color:var(--sol)} .num:nth-child(3) b{color:var(--verde)}
+.num span{color:var(--muted);font-size:.95rem}
+.fluxo{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fluxo li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.fluxo li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--linha)}
+.passo{width:44px;height:44px;border-radius:50%;background:var(--verde);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.fluxo strong{display:block;font-size:1.1rem}
+.fluxo p{margin:2px 0 0;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mes{border:2px solid var(--linha);border-radius:12px;padding:12px;display:grid;gap:2px}
+.mes small{color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem}
+.mes b{font-size:1.05rem}
+.mes span{color:var(--muted);font-size:.9rem}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:18px;display:grid;gap:8px;min-width:0}
+.box ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.hip{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sol);border:1px solid var(--sol);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.piloto{border:2px solid var(--verde);border-radius:16px;padding:22px;display:grid;gap:8px}
+.piloto p{margin:0}
+.fontes{font-size:.85rem;color:var(--muted);border-top:1px solid var(--linha);padding-top:16px}
+.fontes a{color:var(--rio)}
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Ideathon Alto Tietê Sustentável · 7/nov</div>
+    <h1>A rede de escolas vira a <em>rede de coleta</em></h1>
+    <p class="lead">Mutirões temáticos de recicláveis nas escolas municipais. A cooperativa busca no mesmo dia, cada escola vê quanto juntou e recebe por isso.</p>
+  </header>
+
+  <section>
+    <h2>O tamanho do problema</h2>
+    <div class="nums">
+      <div class="num"><b>58 t</b><span>de lixo por dia vão para os rios da bacia do Alto Tietê</span></div>
+      <div class="num"><b>~7%</b><span>do lixo de Mogi é reciclado hoje (texto local, data não confirmada)</span></div>
+      <div class="num"><b>195 t</b><span>de caixinhas de leite juntadas no Alto Tietê em um ano pelo Recicla Cidade: a região já participa quando tem para onde levar</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por que a escola</h2>
+    <div class="dois">
+      <div class="box"><strong>A rede já existe</strong><span>O município já tem as escolas, em todos os bairros. Não é preciso construir ponto de coleta.</span></div>
+      <div class="box"><strong>A idade certa</strong><span>Criança aprende o hábito e leva para casa. A família participa pelo filho.</span></div>
+      <div class="box"><strong>O hábito já existe</strong><span>Campanha de tampinha, arrecadação da APM. Falta organizar, medir e devolver valor.</span></div>
+      <div class="box"><strong>Começa pequeno</strong><span>Uma escola e uma cooperativa já bastam. Não depende de a cidade inteira aderir.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <ol class="fluxo">
+      <li><div class="passo">1</div><div><strong>A escola marca o mutirão</strong><p>Um material por vez, no calendário do ano.</p></div></li>
+      <li><div class="passo">2</div><div><strong>Os alunos trazem de casa</strong><p>Só material seco e lavado. A aula da semana é sobre aquele material.</p></div></li>
+      <li><div class="passo">3</div><div><strong>A cooperativa busca no mesmo dia</strong><p>Nada fica guardado na escola: sem cheiro, sem bicho, sem risco biológico.</p></div></li>
+      <li><div class="passo">4</div><div><strong>Pesa e registra</strong><p>Quilos por escola, por mutirão. Ranking entre as escolas, com QR Code para a família ver.</p></div></li>
+      <li><div class="passo">5</div><div><strong>O valor volta para a escola</strong><p>Pela APM, como a arrecadação que já existe.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Cada mutirão ensina uma coisa</h2>
+    <div class="cal">
+      <div class="mes"><small>Ciclo 1</small><b>Caixinha de leite</b><span>Embalagem em camadas</span></div>
+      <div class="mes"><small>Ciclo 2</small><b>PET</b><span>Plástico e rio</span></div>
+      <div class="mes"><small>Ciclo 3</small><b>Óleo de cozinha</b><span>Em garrafa fechada; esgoto e água</span></div>
+      <div class="mes"><small>Ciclo 4</small><b>Latinha</b><span>Metal que volta inteiro</span></div>
+      <div class="mes"><small>Ciclo 5</small><b>Eletrônicos</b><span>Resíduo perigoso</span></div>
+      <div class="mes"><small>Ciclo 6</small><b>Tampinhas</b><span>Para fechar o ano</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quem ganha e quem paga</h2>
+    <div class="dois">
+      <div class="box"><strong>Ganham</strong>
+        <ul><li>Escola e APM: receita e material de aula</li><li>Cooperativa: volume limpo e previsível</li><li>Prefeitura: menos lixo no aterro e no rio, com número para mostrar</li></ul></div>
+      <div class="box"><strong>De onde vem o dinheiro</strong>
+        <ul><li>Venda do material pela cooperativa</li><li>Crédito de logística reversa: empresas precisam comprovar a reciclagem das embalagens que vendem <span class="hip">hipótese</span></li><li>Encaixe nos Jogos Escolares da Sustentabilidade, que Mogi já faz desde 2022</li></ul></div>
+    </div>
+  </section>
+
+  <section class="piloto">
+    <div class="eyebrow">Primeiro passo</div>
+    <h2>30 dias, uma escola, uma cooperativa</h2>
+    <p>Um mutirão de caixinha de leite, pesado e publicado. Se der certo, o segundo mutirão já entra em outras escolas, com ranking entre elas.</p>
+  </section>
+
+  <p class="fontes">Fontes: estudo Envex/Fabhat sobre resíduos na bacia (<a href="https://www.abcdoabc.com.br/pesquisa-revela-que-58-toneladas-de-lixo-sao-despejadas-diariamente-nos-rios-do-alto-tiete/">ABC do ABC</a>); <a href="https://www.mogidascruzes.sp.gov.br/public/site/doc/2022081811313262fe4d44d92c3.pdf">Prefeitura de Mogi</a>; <a href="https://semil.sp.gov.br/2022/06/projeto-recicla-cidade-coletou-195-toneladas-de-embalagens-de-leite-longa-vida-para-reciclagem-no-alto-tiete-em-um-ano/">Semil, 2022</a>. Programas parecidos: escolas de Fortaleza (2026), LEVE (Crateús, cerca de 370 t/ano).</p>
+</main>

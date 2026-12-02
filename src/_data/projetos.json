@@ -1,0 +1,32 @@
+[
+  {
+    "nome": "Lista de desejos",
+    "estado": "vitrine",
+    "quando": "nov/2026",
+    "texto": "Lista de presentes: você cola o link do produto de qualquer loja, e quem vai dar marca \"vou dar este\" sem você ver. Lançada com anúncio; ninguém de fora criou uma lista. Segue no ar, sem novas rodadas.",
+    "video": "/media/lista-de-desejos-demo.mp4",
+    "links": [
+      { "rotulo": "Abrir o app", "url": "https://lista-de-desejos-kl.web.app/?utm_source=blog&utm_campaign=vitrine" },
+      { "rotulo": "O que deu errado", "url": "/pt/lista-de-desejos-ninguem-criou/" }
+    ]
+  },
+  {
+    "nome": "ConectaOrgânico",
+    "estado": "vitrine",
+    "quando": "Ideathon Alto Tietê Sustentável, 7/nov/2026",
+    "texto": "Ideia do grupo no Ideathon: quem gera resíduo orgânico anuncia a carga, e produtores rurais dão lance, retiram e compostam. Ficou em 3º lugar, com 3 meses de mentoria da Abstartups. Protótipo clicável com dados de exemplo.",
+    "links": [
+      { "rotulo": "Protótipo", "url": "/projetos/conectaorganico-prototipo.html" },
+      { "rotulo": "Animação de 28 s", "url": "/projetos/conectaorganico-video.html" }
+    ]
+  },
+  {
+    "nome": "Mutirão escolar de recicláveis",
+    "estado": "vitrine",
+    "quando": "Ideathon Alto Tietê Sustentável, 7/nov/2026",
+    "texto": "Minha primeira ideia no Ideathon, antes do ConectaOrgânico: usar as escolas municipais como rede de coleta, com mutirões temáticos e receita para a escola. Ficou no infográfico.",
+    "links": [
+      { "rotulo": "Infográfico", "url": "/projetos/mutirao-escolar.html" }
+    ]
+  }
+]

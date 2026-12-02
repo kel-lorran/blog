@@ -1,0 +1,210 @@
+<title>ConectaOrgânico Protótipo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: palco com um celular no centro; seletor de perfil acima; cada perfil é uma sequência de telas */
+:root{
+  --bg:#e9efe6; --tela:#f7f9f4; --card:#ffffff; --fg:#172119; --muted:#55645a; --linha:#d3ddd2;
+  --verde:#163323; --verde2:#2f6b48; --tomate:#c73e22; --sol:#b97d0c; --ok:#2f7d4f; --sobre:#f3f6ef;
+  --display:"Rubik",Arial,sans-serif; --body:"Public Sans",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1611; --tela:#142019; --card:#1a2a21; --fg:#e8efe9; --muted:#a3b5a8; --linha:#2b3d32;
+  --verde:#9fd6b2; --verde2:#6fbf8e; --tomate:#ff7a57; --sol:#f2b33d; --ok:#6fbf8e; --sobre:#0e1611; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1611; --tela:#142019; --card:#1a2a21; --fg:#e8efe9; --muted:#a3b5a8; --linha:#2b3d32;
+  --verde:#9fd6b2; --verde2:#6fbf8e; --tomate:#ff7a57; --sol:#f2b33d; --ok:#6fbf8e; --sobre:#0e1611; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.45 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.palco{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 390px;gap:32px;align-items:start}
+@media (max-width:860px){.palco{grid-template-columns:1fr}}
+.lado{display:grid;gap:14px;min-width:0}
+h1{font:800 2.1rem/1.05 var(--display);margin:0;text-wrap:balance;color:var(--verde)}
+.lado p{margin:0;color:var(--muted);max-width:52ch}
+.perfis{display:flex;gap:8px;flex-wrap:wrap}
+.perfis button{font:600 15px var(--body);padding:10px 16px;border-radius:999px;border:2px solid var(--verde2);background:transparent;color:var(--fg);cursor:pointer}
+.perfis button[aria-pressed="true"]{background:var(--verde2);color:var(--sobre)}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.passos li{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.passos li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--linha);font:700 13px var(--display);flex:none}
+.passos li.atual{color:var(--fg)} .passos li.atual b{border-color:var(--tomate);color:var(--tomate)}
+.passos li.feito b{background:var(--ok);border-color:var(--ok);color:var(--sobre)}
+.aviso{font-size:13px;color:var(--muted)}
+.celular{width:100%;max-width:390px;margin:0 auto;border:10px solid var(--fg);border-radius:40px;background:var(--tela);overflow:hidden;height:760px;display:flex;flex-direction:column}
+.barra{background:var(--verde2);color:var(--sobre);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.barra strong{font:700 17px var(--display)}
+.barra span{font-size:12px;opacity:.9}
+.tela{flex:1;overflow-y:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.tela h2{font:700 20px/1.2 var(--display);margin:0}
+.campo{display:grid;gap:4px}
+.campo label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.campo input,.campo select{font:400 15px var(--body);padding:10px 12px;border:1.5px solid var(--linha);border-radius:10px;background:var(--card);color:var(--fg);width:100%;box-sizing:border-box}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;padding:6px 10px;border-radius:999px;border:1.5px solid var(--linha);background:var(--card);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--verde2);background:var(--verde2);color:var(--sobre)}
+.foto{border:1.5px dashed var(--linha);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;background:var(--card)}
+.foto i{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#c73e22,#e8743a 55%,#6e8f3a);flex:none}
+.btn{font:700 16px var(--display);padding:14px;border-radius:14px;border:0;background:var(--tomate);color:#fff8f3;cursor:pointer;width:100%}
+.btn.sec{background:transparent;color:var(--fg);border:2px solid var(--linha)}
+.btn:focus-visible,.chip:focus-visible,.perfis button:focus-visible,.carga:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--linha);border-radius:14px;padding:14px;display:grid;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.kv span{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.at{background:color-mix(in srgb,var(--sol) 20%,transparent);color:var(--sol)}
+.pill.ia{background:color-mix(in srgb,var(--tomate) 15%,transparent);color:var(--tomate)}
+.medidor{height:10px;border-radius:99px;background:var(--linha);overflow:hidden}
+.medidor b{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .8s}
+.lance{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--linha);border-radius:12px;background:var(--card);animation:entra .4s ease}
+.lance.melhor{border-color:var(--ok)}
+.lance small{color:var(--muted);display:block}
+.lance strong{font:700 18px var(--display);font-variant-numeric:tabular-nums}
+@keyframes entra{from{transform:translateY(8px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lance{animation:none}.medidor b{transition:none}}
+.carga{display:grid;gap:6px;text-align:left;padding:14px;border:1.5px solid var(--linha);border-radius:14px;background:var(--card);color:var(--fg);cursor:pointer;font:inherit}
+.carga .topo{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.carga strong{font:700 16px var(--display)}
+.carga .meta{font-size:13px;color:var(--muted)}
+.match{font:800 22px var(--display);color:var(--ok)}
+.mapa{border-radius:14px;border:1.5px solid var(--linha);background:var(--card);overflow:hidden}
+.mapa svg{display:block;width:100%;height:auto}
+.tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}
+.tempo div{padding:10px 6px;border-radius:12px;background:var(--card);border:1.5px solid var(--linha)}
+.tempo b{display:block;font:700 15px var(--display)}
+.ok-grande{text-align:center;display:grid;gap:8px;padding:10px 0}
+.ok-grande .circ{width:72px;height:72px;border-radius:50%;background:var(--ok);color:var(--sobre);display:grid;place-items:center;margin:0 auto;font:800 34px var(--display)}
+</style>
+
+<div class="palco">
+  <div class="lado">
+    <h1>ConectaOrgânico</h1>
+    <p>Protótipo dos dois lados do leilão de carga orgânica. Escolha um perfil e siga as telas. Os dados são de exemplo.</p>
+    <div class="perfis" role="group" aria-label="Perfil">
+      <button id="p-gerador" aria-pressed="true">Sou gerador de resíduo</button>
+      <button id="p-produtor" aria-pressed="false">Sou produtor rural</button>
+    </div>
+    <ol class="passos" id="passos"></ol>
+    <p class="aviso">Exemplo ilustrativo: fábrica de molho, produtores e valores não são reais.</p>
+  </div>
+  <div class="celular" aria-live="polite">
+    <div class="barra"><strong>ConectaOrgânico</strong><span id="quem">Gerador</span></div>
+    <div class="tela" id="tela"></div>
+  </div>
+</div>
+
+<script>
+const tela=document.getElementById('tela'), passosEl=document.getElementById('passos'), quemEl=document.getElementById('quem');
+const FLUXOS={
+  gerador:{nome:'Gerador',passos:['Anunciar a carga','Qualificar com IA','Receber lances','Retirada combinada']},
+  produtor:{nome:'Produtor rural',passos:['Ver cargas perto','Dar lance','Rota das cargas vencidas','Do resíduo ao adubo']}
+};
+let perfil='gerador', passo=0, timers=[];
+const estado={tipo:'Cascas, sementes e tomate fora do padrão',peso:'1200',cond:['Sem embalagem','Sem sal ou óleo'],janela:'Seg, 14h às 17h',freq:'Semanal',lance:'180',hora:'Seg, 15h'};
+
+function limpar(){timers.forEach(clearTimeout);timers=[]}
+function ir(p){limpar();passo=p;render()}
+function trocar(novo){perfil=novo;document.getElementById('p-gerador').setAttribute('aria-pressed',novo==='gerador');document.getElementById('p-produtor').setAttribute('aria-pressed',novo==='produtor');ir(0)}
+document.getElementById('p-gerador').onclick=()=>trocar('gerador');
+document.getElementById('p-produtor').onclick=()=>trocar('produtor');
+
+function renderPassos(){
+  const f=FLUXOS[perfil];quemEl.textContent=f.nome;
+  passosEl.innerHTML=f.passos.map((t,i)=>`<li class="${i<passo?'feito':i===passo?'atual':''}"><b>${i<passo?'✓':i+1}</b>${t}</li>`).join('');
+}
+function chips(lista,sel,id){return `<div class="chips" id="${id}">${lista.map(c=>`<button type="button" class="chip" aria-pressed="${sel.includes(c)}">${c}</button>`).join('')}</div>`}
+
+const G=[
+ ()=>`<h2>Anunciar carga</h2>
+  <div class="foto"><i aria-hidden="true"></i><div><b>Foto da carga</b><br><span class="aviso">A IA usa a foto para classificar.</span></div></div>
+  <div class="campo"><label for="g-tipo">O que é</label><input id="g-tipo" value="${estado.tipo}"></div>
+  <div class="linha2"><div class="campo"><label for="g-peso">Peso (kg)</label><input id="g-peso" inputmode="numeric" value="${estado.peso}"></div>
+  <div class="campo"><label for="g-freq">Frequência</label><select id="g-freq"><option>Semanal</option><option>Diária</option><option>Única</option></select></div></div>
+  <div class="campo"><label>Condição</label>${chips(['Sem embalagem','Sem sal ou óleo','Misturado com plástico','Cozido'],estado.cond,'g-cond')}</div>
+  <div class="campo"><label for="g-jan">Janela de retirada</label><input id="g-jan" value="${estado.janela}"></div>
+  <div class="campo"><label for="g-loc">Local</label><input id="g-loc" value="Fábrica de molho (exemplo), Suzano"></div>
+  <button class="btn" id="avancar">Qualificar com IA</button>`,
+ ()=>`<h2>Qualificação da carga</h2>
+  <div class="card"><div class="kv"><span>Classificação</span><b>Vegetal cru, alta umidade</b></div>
+  <div class="kv"><span>Destino compatível</span><b>Compostagem</b></div>
+  <div class="kv"><span>Contaminação</span><b>${estado.cond.includes('Misturado com plástico')?'Plástico: separar antes':'Nenhuma detectada'}</b></div>
+  <div class="kv"><span>Qualidade para composto</span><b id="nota">0</b></div><div class="medidor"><b id="med" style="width:0"></b></div>
+  <span class="pill ia">Sugestão da IA, confirmada por você</span></div>
+  <div class="card"><b>Dica para render mais</b><span class="aviso">Cargas com mais de 30% de material seco (folhas, palha, serragem) compostam mais rápido. Misture se tiver.</span></div>
+  <div class="card"><div class="kv"><span>Produtores compatíveis</span><b>7 em até 15 km</b></div><div class="kv"><span>Avisados agora</span><b>os 3 mais próximos</b></div></div>
+  <button class="btn" id="avancar">Publicar carga</button>`,
+ ()=>`<h2>Lances na sua carga</h2>
+  <div class="card"><div class="kv"><span>${estado.tipo}</span><b>${Number(estado.peso).toLocaleString('pt-BR')} kg</b></div><div class="kv"><span>Retirada</span><b>${estado.janela}</b></div><span class="pill at" id="status">Recebendo lances…</span></div>
+  <div id="lances" style="display:grid;gap:8px"></div>
+  <button class="btn" id="avancar" disabled style="opacity:.5">Aceitar o melhor lance</button>`,
+ ()=>`<div class="ok-grande"><div class="circ" aria-hidden="true">✓</div><h2>Retirada combinada</h2><span class="aviso">Sítio Boa Terra (exemplo) retira ${estado.janela.toLowerCase()}.</span></div>
+  <div class="card"><div class="kv"><span>Você recebe</span><b>R$ 210,00</b></div><div class="kv"><span>Frete ao aterro que deixou de pagar</span><b>[R$ __]</b></div><div class="kv"><span>Desviado do aterro</span><b>${Number(estado.peso).toLocaleString('pt-BR')} kg</b></div></div>
+  <div class="card"><b>Certificado de destinação</b><span class="aviso">Gerado depois da retirada, para o relatório ambiental da fábrica.</span></div>
+  <button class="btn sec" id="recomecar">Anunciar outra carga</button>`
+];
+
+const CARGAS=[
+ {id:1,t:'Tomate e cascas de molho',o:'Indústria de alimentos',kg:1200,km:4.1,m:96,j:'Seg, 14h às 17h'},
+ {id:2,t:'Folhas e talos de feira',o:'Feira livre, Centro',kg:350,km:2.3,m:91,j:'Sáb, 13h às 16h'},
+ {id:3,t:'Borra de café',o:'Torrefação',kg:180,km:6.0,m:88,j:'Ter, 9h às 12h'},
+ {id:4,t:'Frutas fora do padrão',o:'Hortifrúti',kg:420,km:9.7,m:74,j:'Qua, 8h às 10h'}
+];
+const P=[
+ ()=>`<h2>Cargas perto de você</h2><span class="aviso">Sítio Boa Terra (exemplo), composteira de 3 t por mês.</span>
+  ${CARGAS.map(c=>`<button class="carga" data-id="${c.id}"><div class="topo"><strong>${c.t}</strong><span class="match">${c.m}%</span></div>
+  <div class="meta">${c.o} · ${c.kg.toLocaleString('pt-BR')} kg · ${c.km.toLocaleString('pt-BR')} km · ${c.j}</div></button>`).join('')}`,
+ ()=>{const c=CARGAS[0];return `<h2>${c.t}</h2>
+  <div class="card"><div class="kv"><span>Peso</span><b>${c.kg.toLocaleString('pt-BR')} kg</b></div><div class="kv"><span>Distância</span><b>${c.km.toLocaleString('pt-BR')} km</b></div>
+  <div class="kv"><span>Classificação</span><b>Vegetal cru, alta umidade</b></div><div class="kv"><span>Combina com você</span><b>${c.m}%: perto e cabe na sua composteira</b></div></div>
+  <div class="linha2"><div class="campo"><label for="p-lance">Seu lance (R$)</label><input id="p-lance" inputmode="numeric" value="${estado.lance}"></div>
+  <div class="campo"><label for="p-hora">Retirada</label><input id="p-hora" value="${estado.hora}"></div></div>
+  <div class="campo"><label>Transporte</label>${chips(['Caminhonete própria','Preciso de frete'],['Caminhonete própria'],'p-transp')}</div>
+  <button class="btn" id="avancar">Enviar lance</button>`},
+ ()=>`<h2>Você venceu 3 cargas</h2><span class="pill ok">Rota única montada pela plataforma</span>
+  <div class="mapa"><svg viewBox="0 0 340 220" role="img" aria-label="Rota do sítio passando por três pontos de coleta e voltando">
+   <rect width="340" height="220" fill="var(--tela)"/>
+   <path d="M0 160 C80 140 120 190 200 170 S300 120 340 130" fill="none" stroke="var(--linha)" stroke-width="14"/>
+   <path d="M40 190 L120 120 L200 70 L290 110 L40 190" fill="none" stroke="var(--tomate)" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round"/>
+   <circle cx="40" cy="190" r="11" fill="var(--verde2)"/><circle cx="120" cy="120" r="9" fill="var(--tomate)"/><circle cx="200" cy="70" r="9" fill="var(--tomate)"/><circle cx="290" cy="110" r="9" fill="var(--tomate)"/>
+  </svg></div>
+  <div class="card"><div class="kv"><span>1 · Feira, Centro</span><b>350 kg, sáb 13h</b></div><div class="kv"><span>2 · Indústria de molho</span><b>1.200 kg, seg 15h</b></div><div class="kv"><span>3 · Torrefação</span><b>180 kg, ter 9h</b></div></div>
+  <div class="card"><div class="kv"><span>Viagens separadas</span><b>3 viagens, 38 km</b></div><div class="kv"><span>Rota única</span><b>2 viagens, 21 km</b></div><span class="aviso">Distâncias de exemplo.</span></div>
+  <button class="btn" id="avancar">Ver o caminho até o adubo</button>`,
+ ()=>`<h2>Do resíduo ao adubo</h2>
+  <div class="tempo"><div><b>Dia 0</b>Retirada<br>1.730 kg</div><div><b>60 a 90 dias</b>Composteira</div><div><b>Plantio</b>Adubo na lavoura</div></div>
+  <div class="card"><div class="kv"><span>Pago pelas cargas</span><b>R$ 410,00</b></div><div class="kv"><span>Adubo que deixou de comprar</span><b>[R$ __]</b></div><span class="aviso">Rendimento do composto depende da mistura com material seco.</span></div>
+  <div class="card"><b>Próxima semana</b><span class="aviso">A indústria de molho anuncia toda segunda. Ative o lance automático para não perder a carga.</span></div>
+  <button class="btn sec" id="recomecar">Voltar às cargas</button>`
+];
+
+function render(){
+  renderPassos();
+  tela.innerHTML=(perfil==='gerador'?G:P)[passo]();
+  tela.scrollTop=0;
+  tela.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(g.id==='p-transp'){g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');return}
+    const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+    if(g.id==='g-cond'){const t=b.textContent;estado.cond=on?[...estado.cond,t]:estado.cond.filter(x=>x!==t)}}));
+  const av=document.getElementById('avancar');
+  if(av)av.onclick=()=>{
+    if(perfil==='gerador'&&passo===0){estado.tipo=document.getElementById('g-tipo').value||estado.tipo;estado.peso=document.getElementById('g-peso').value.replace(/\D/g,'')||estado.peso;estado.janela=document.getElementById('g-jan').value||estado.janela}
+    if(perfil==='produtor'&&passo===1){estado.lance=document.getElementById('p-lance').value||estado.lance;estado.hora=document.getElementById('p-hora').value||estado.hora}
+    ir(passo+1)};
+  const rc=document.getElementById('recomecar'); if(rc)rc.onclick=()=>ir(0);
+  tela.querySelectorAll('.carga').forEach(c=>c.onclick=()=>ir(1));
+  if(perfil==='gerador'&&passo===1){
+    const nota=estado.cond.includes('Misturado com plástico')?61:92;
+    timers.push(setTimeout(()=>{document.getElementById('med').style.width=nota+'%';document.getElementById('nota').textContent=nota+' de 100'},150));
+  }
+  if(perfil==='gerador'&&passo===2){
+    const L=[{q:'Sítio Boa Terra',d:'4,1 km · retira na janela',v:210},{q:'Composteira Vale Verde',d:'6,8 km · retira na janela',v:150},{q:'Horta Comunitária Leste',d:'3,2 km · precisa de frete',v:90}];
+    const box=document.getElementById('lances');
+    L.forEach((l,i)=>timers.push(setTimeout(()=>{
+      box.insertAdjacentHTML('beforeend',`<div class="lance${i===0?' melhor':''}"><div><b>${l.q}</b><small>${l.d}</small></div><strong>R$ ${l.v},00</strong></div>`);
+      if(i===L.length-1){const b=document.getElementById('avancar');b.disabled=false;b.style.opacity=1;document.getElementById('status').textContent='3 lances recebidos'}
+    },700*(i+1))));
+  }
+}
+render();
+</script>

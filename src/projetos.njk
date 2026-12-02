@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: Projetos
+permalink: /projetos/
+---
+<h1>Projetos</h1>
+<p class="intro">O que eu construí e em que pé está. <b>No ar</b>: em uso e recebendo trabalho. <b>Vitrine</b>: dá para ver e usar, mas não estou investindo. <b>Encerrado</b>: saiu do ar.</p>
+{% for p in projetos %}
+<section class="cartao">
+  <div class="cartao-topo"><h2>{{ p.nome }}</h2><span class="estado estado-{{ p.estado | replace(' ', '-') }}">{{ p.estado }}</span></div>
+  <p class="meta">{{ p.quando }}</p>
+  {% if p.video %}<video src="{{ p.video }}" controls muted playsinline preload="metadata" class="demo"></video>{% endif %}
+  <p>{{ p.texto }}</p>
+  <p class="links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.rotulo }}</a>{% endfor %}</p>
+</section>
+{% endfor %}

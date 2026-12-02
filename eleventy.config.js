@@ -11,6 +11,9 @@ export const AREAS = {
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/media");
+  eleventyConfig.addPassthroughCopy("src/projetos/*.html");
+  eleventyConfig.ignores.add("src/projetos/*.html");
 
   eleventyConfig.addGlobalData("areas", AREAS);
 
